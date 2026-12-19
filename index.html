@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>فروشگاه گلد هایرایز | خرید و فروش گلد و آیتم — ایران شاپ</title>
-<meta name="description" content="خرید و فروش گلد و آیتم بازی Highrise با قیمت رقابتی و تحویل سریع. نرخ روز گلد، پشتیبانی تلگرام.">
+<meta name="description" content="خرید و فروش گلد و آیتم بازی Highrise با قیمت رقابتی و تحویل سریع. نرخ روز گلد، پشتیبانی تلگرام و روبیکا.">
 <meta name="theme-color" content="#160F2C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,6 +21,8 @@
     --ink:#F8F5FF;
     --line:rgba(255,201,74,0.18);
     --ok:#4ADE80;
+    --tg:#2AABEE;
+    --rubika:#8B5CF6;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -160,6 +162,18 @@
     color:var(--ink);
   }
   .btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+  .btn-tg{
+    background:rgba(42,171,238,0.12);
+    border-color:rgba(42,171,238,0.5);
+    color:#7CCBF5;
+  }
+  .btn-tg:hover{background:rgba(42,171,238,0.2);border-color:var(--tg);color:#fff;}
+  .btn-rb{
+    background:rgba(139,92,246,0.12);
+    border-color:rgba(139,92,246,0.5);
+    color:#B9A5FF;
+  }
+  .btn-rb:hover{background:rgba(139,92,246,0.2);border-color:var(--rubika);color:#fff;}
 
   .sellers-mini{
     margin-top:26px;display:flex;gap:18px;flex-wrap:wrap;
@@ -342,6 +356,16 @@
   }
   .contact h2{font-size:clamp(22px,3vw,30px);font-weight:900;margin-bottom:12px;}
   .contact p{color:var(--lavender);font-size:15px;margin-bottom:28px;}
+
+  .platform-title{
+    font-size:13px;font-weight:800;color:var(--lavender);
+    margin:26px 0 12px;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .platform-title::before,.platform-title::after{
+    content:'';height:1px;width:40px;background:var(--line);
+  }
+
   .seller-grid{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;}
   .seller-card{
     display:flex;align-items:center;gap:12px;
@@ -359,6 +383,9 @@
     font-size:14px;font-weight:900;color:#2B0A1B;
     flex-shrink:0;
   }
+  .seller-card.tg .av{background:linear-gradient(135deg,#2AABEE,#1E8BC3);color:#fff;}
+  .seller-card.rb .av{background:linear-gradient(135deg,#8B5CF6,#6D3FD1);color:#fff;}
+
   .channel-links{
     margin-top:24px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center;
     font-size:13.5px;color:var(--lavender);font-weight:600;
@@ -406,16 +433,16 @@
         گلد و آیتم اضافه دارید؟ اون‌ها رو هم به بالاترین قیمت بازار از شما می‌خریم.
       </p>
       <div class="cta-row">
-        <a class="btn btn-gold" href="https://t.me/PN_MOEIN" target="_blank" rel="noopener">
-          💬 خرید از @PN_MOEIN
+        <a class="btn btn-tg" href="https://t.me/PN_MOEIN" target="_blank" rel="noopener">
+          ✈️ تلگرام: @PN_MOEIN
         </a>
-        <a class="btn btn-ghost" href="https://t.me/IRAN_SH0P" target="_blank" rel="noopener">
-          📣 کانال @IRAN_SH0P
+        <a class="btn btn-rb" href="https://rubika.ir/PN_MOEIN" target="_blank" rel="noopener">
+          💬 روبیکا: PN_MOEIN
         </a>
       </div>
       <div class="sellers-mini">
-        <a href="https://t.me/PN_MOEIN" target="_blank" rel="noopener"><span class="check">✓</span> PN_MOEIN تایید شده</a>
-        <a href="https://t.me/IRAN_SH0P" target="_blank" rel="noopener"><span class="check">✓</span> IRAN_SH0P تایید شده</a>
+        <a href="https://t.me/PN_MOEIN" target="_blank" rel="noopener"><span class="check">✓</span> تلگرام تایید شده</a>
+        <a href="https://rubika.ir/PN_MOEIN" target="_blank" rel="noopener"><span class="check">✓</span> روبیکا تایید شده</a>
       </div>
     </div>
 
@@ -473,30 +500,43 @@
     </div>
 
     <div class="trust">
-      <div class="t-item"><span class="check">✓</span> پاسخگویی سریع در تلگرام</div>
+      <div class="t-item"><span class="check">✓</span> پاسخگویی سریع در تلگرام و روبیکا</div>
       <div class="t-item"><span class="check">✓</span> نرخ شفاف و ثابت روی تابلو</div>
-      <div class="t-item"><span class="check">✓</span> آیدی تایید شده برای هماهنگی</div>
+      <div class="t-item"><span class="check">✓</span> آیدی تایید شده در هر دو پلتفرم</div>
     </div>
   </section>
 
   <section id="contact">
     <div class="contact">
       <h2>🌹 برای سفارش پیام بدید 🌷</h2>
-      <p>هماهنگی خرید، فروش و مقادیر سفارشی از طریق تلگرام</p>
+      <p>هماهنگی خرید، فروش و مقادیر سفارشی از طریق تلگرام یا روبیکا</p>
+
+      <div class="platform-title">تلگرام</div>
       <div class="seller-grid">
-        <a class="seller-card" href="https://t.me/PN_MOEIN" target="_blank" rel="noopener">
+        <a class="seller-card tg" href="https://t.me/PN_MOEIN" target="_blank" rel="noopener">
           <span class="av">P</span> @PN_MOEIN
         </a>
-        <a class="seller-card" href="https://t.me/IRAN_SH0P" target="_blank" rel="noopener">
+        <a class="seller-card tg" href="https://t.me/IRAN_SH0P" target="_blank" rel="noopener">
           <span class="av">I</span> @IRAN_SH0P
         </a>
-        <a class="seller-card" href="https://t.me/IRAN_SH0P2" target="_blank" rel="noopener">
+        <a class="seller-card tg" href="https://t.me/IRAN_SH0P2" target="_blank" rel="noopener">
           <span class="av">I2</span> @IRAN_SH0P2
         </a>
       </div>
+
+      <div class="platform-title">روبیکا</div>
+      <div class="seller-grid">
+        <a class="seller-card rb" href="https://rubika.ir/PN_MOEIN" target="_blank" rel="noopener">
+          <span class="av">P</span> PN_MOEIN
+        </a>
+        <a class="seller-card rb" href="https://rubika.ir/PERSIAN_Highrise" target="_blank" rel="noopener">
+          <span class="av">H</span> @PERSIAN_Highrise
+        </a>
+      </div>
+
       <div class="channel-links">
-        <a href="https://t.me/IRAN_SH0P" target="_blank" rel="noopener">☞ @IRAN_SH0P</a>
-        <a href="https://t.me/IRAN_SH0P2" target="_blank" rel="noopener">☞ @IRAN_SH0P2</a>
+        <a href="https://t.me/IRAN_SH0P" target="_blank" rel="noopener">✈️ کانال تلگرام: @IRAN_SH0P</a>
+        <a href="https://rubika.ir/PERSIAN_Highrise" target="_blank" rel="noopener">💬 کانال روبیکا: @PERSIAN_Highrise</a>
       </div>
     </div>
   </section>
