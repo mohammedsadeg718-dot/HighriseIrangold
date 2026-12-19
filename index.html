@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فروشگاه گلد هایرایز | خرید و فروش گلد و آیتم — ایران شاپ</title>
+<meta name="description" content="خرید و فروش گلد و آیتم بازی Highrise با قیمت رقابتی و تحویل سریع. نرخ روز گلد، پشتیبانی تلگرام.">
+<meta name="theme-color" content="#160F2C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#160F2C;
+    --bg-panel:#221A44;
+    --bg-panel-2:#2B2159;
+    --gold:#FFC94A;
+    --gold-deep:#F2A93B;
+    --pink:#FF5FA8;
+    --lavender:#C9C0F0;
+    --ink:#F8F5FF;
+    --line:rgba(255,201,74,0.18);
+    --ok:#4ADE80;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(255,95,168,0.18), transparent 60%),
+      radial-gradient(1000px 700px at 105% 10%, rgba(255,201,74,0.14), transparent 55%),
+      var(--bg-deep);
+    color:var(--ink);
+    font-family:'Vazirmatn', sans-serif;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important;}
+  }
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;}
+
+  /* ---------- Ticker ---------- */
+  .ticker-wrap{
+    background:#0F0A22;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+    white-space:nowrap;
+    padding:10px 0;
+  }
+  .ticker{
+    display:inline-flex;
+    animation:scrollTicker 40s linear infinite;
+    will-change:transform;
+  }
+  .ticker-wrap:hover .ticker{animation-play-state:paused;}
+  @keyframes scrollTicker{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+  .ticker span{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:0 22px;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--lavender);
+    border-left:1px solid var(--line);
+  }
+  .ticker span b{color:var(--gold);font-weight:800;}
+  .ticker span em{color:var(--ok);font-style:normal;font-size:11px;}
+
+  /* ---------- Header ---------- */
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 6%;
+    position:relative;
+    z-index:5;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:800;
+    font-size:19px;
+    letter-spacing:0.2px;
+  }
+  .brand .coin-mark{
+    width:34px;height:34px;border-radius:50%;
+    background:conic-gradient(from 220deg, var(--gold), var(--gold-deep), var(--gold));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 0 3px rgba(255,201,74,0.15), 0 6px 18px rgba(255,201,74,0.25);
+    color:#3B2504;font-weight:900;font-size:15px;
+    flex-shrink:0;
+  }
+  header nav{display:flex;gap:26px;font-size:14px;color:var(--lavender);font-weight:600;}
+  header nav a:hover{color:var(--gold);}
+  @media (max-width:720px){ header nav{display:none;} }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:64px 6% 40px;
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:40px;
+    align-items:center;
+  }
+  @media (max-width:900px){ .hero{grid-template-columns:1fr; padding-top:36px;} }
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,201,74,0.1);
+    border:1px solid var(--line);
+    color:var(--gold);
+    font-size:12.5px;font-weight:700;
+    padding:7px 14px;border-radius:999px;
+    margin-bottom:20px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);}
+
+  h1{
+    font-size:clamp(32px,4.6vw,54px);
+    font-weight:900;
+    line-height:1.28;
+    letter-spacing:-0.5px;
+  }
+  h1 .hl{
+    background:linear-gradient(90deg, var(--gold), var(--pink));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero p.lead{
+    margin-top:18px;
+    color:var(--lavender);
+    font-size:16.5px;
+    line-height:2;
+    max-width:52ch;
+  }
+
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:14px 24px;border-radius:14px;
+    font-weight:800;font-size:15px;
+    transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    border:1px solid transparent;
+  }
+  .btn-gold{
+    background:linear-gradient(90deg, var(--gold), var(--gold-deep));
+    color:#3B2504;
+    box-shadow:0 10px 26px rgba(255,201,74,0.28);
+  }
+  .btn-gold:hover{transform:translateY(-2px);}
+  .btn-ghost{
+    background:rgba(255,255,255,0.03);
+    border-color:var(--line);
+    color:var(--ink);
+  }
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+
+  .sellers-mini{
+    margin-top:26px;display:flex;gap:18px;flex-wrap:wrap;
+    font-size:13.5px;color:var(--lavender);
+  }
+  .sellers-mini a{display:inline-flex;align-items:center;gap:6px;font-weight:700;}
+  .check{
+    color:#3B2504;background:var(--gold);
+    width:16px;height:16px;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:10px;font-weight:900;
+    flex-shrink:0;
+  }
+
+  /* ---------- Coin stack signature ---------- */
+  .stage{
+    position:relative;
+    height:380px;
+    display:flex;align-items:flex-end;justify-content:center;
+  }
+  .coin-stack{position:relative;width:220px;height:260px;animation:floaty 4.5s ease-in-out infinite;}
+  .coin{
+    position:absolute;left:50%;
+    width:190px;height:56px;
+    border-radius:50%;
+    transform:translateX(-50%);
+    background:linear-gradient(180deg, var(--gold) 0%, var(--gold-deep) 70%, #C97F1B 100%);
+    box-shadow:
+      inset 0 -6px 10px rgba(120,68,0,0.35),
+      inset 0 4px 8px rgba(255,255,255,0.35),
+      0 10px 18px rgba(0,0,0,0.35);
+  }
+  .coin::after{
+    content:'G';
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:20px;color:#7A4E0B;
+    opacity:0.55;
+  }
+  .coin:nth-child(1){bottom:0;}
+  .coin:nth-child(2){bottom:34px;}
+  .coin:nth-child(3){bottom:68px;}
+  .coin:nth-child(4){bottom:102px;}
+  .coin:nth-child(5){bottom:136px;}
+  @keyframes floaty{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+  }
+  .glow-ring{
+    position:absolute;bottom:10px;left:50%;transform:translateX(-50%);
+    width:260px;height:60px;border-radius:50%;
+    background:radial-gradient(closest-side, rgba(255,201,74,0.45), transparent 75%);
+    filter:blur(6px);
+  }
+  .sparkle{
+    position:absolute;color:var(--gold);font-size:18px;opacity:0.85;
+    animation:sparkle 2.6s ease-in-out infinite;
+  }
+  @keyframes sparkle{0%,100%{opacity:0.2;transform:scale(0.8);}50%{opacity:1;transform:scale(1.15);}}
+
+  /* ---------- Section shell ---------- */
+  section{padding:70px 6%;position:relative;}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 42px;}
+  .section-head .kicker{
+    color:var(--pink);font-weight:800;font-size:12.5px;
+    letter-spacing:1px;
+    display:block;margin-bottom:10px;
+  }
+  .section-head h2{font-size:clamp(24px,3vw,34px);font-weight:900;}
+  .section-head p{color:var(--lavender);margin-top:12px;font-size:15px;line-height:1.9;}
+
+  /* ---------- Pricing board ---------- */
+  .board{
+    max-width:900px;margin:0 auto;
+    background:linear-gradient(180deg, var(--bg-panel), var(--bg-panel-2));
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:10px;
+    box-shadow:0 30px 60px rgba(0,0,0,0.35);
+  }
+  .board-head{
+    display:flex;justify-content:space-between;
+    padding:16px 22px;
+    font-size:12.5px;color:var(--lavender);
+    font-weight:700;letter-spacing:0.3px;
+    border-bottom:1px dashed var(--line);
+  }
+  .row{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px;
+    padding:17px 22px;
+    border-bottom:1px solid rgba(255,255,255,0.05);
+    transition:background .15s ease;
+  }
+  .row:last-child{border-bottom:none;}
+  .row:hover{background:rgba(255,201,74,0.05);}
+  .row .amount{
+    display:flex;align-items:center;gap:12px;
+    font-weight:800;font-size:16px;
+  }
+  .amount .mini-coin{
+    width:28px;height:28px;border-radius:50%;
+    background:conic-gradient(from 220deg, var(--gold), var(--gold-deep), var(--gold));
+    flex-shrink:0;
+  }
+  .row .price{
+    font-weight:900;font-size:17px;color:var(--gold);
+    direction:ltr;
+    unicode-bidi:isolate;
+    white-space:nowrap;
+  }
+  .row .price small{
+    color:var(--lavender);font-weight:600;font-size:12px;margin-inline-start:4px;
+  }
+  .row.best{position:relative;background:rgba(255,95,168,0.06);}
+  .best-badge{
+    position:absolute;inset-inline-end:22px;top:-10px;
+    background:var(--pink);color:#2B0A1B;
+    font-size:10.5px;font-weight:800;
+    padding:3px 10px;border-radius:999px;
+    white-space:nowrap;
+  }
+  @media (max-width:520px){
+    .row{flex-direction:column;align-items:stretch;gap:6px;padding:15px 18px;}
+    .row .price{font-size:16px;}
+    .best-badge{inset-inline-end:14px;}
+  }
+
+  .board-foot{
+    padding:16px 22px 6px;
+    font-size:12.5px;color:var(--lavender);
+    text-align:center;
+    line-height:1.9;
+  }
+  .board-foot .warn{color:var(--gold);font-weight:700;}
+
+  /* ---------- Buy/Sell strip ---------- */
+  .duo{
+    max-width:1000px;margin:0 auto;
+    display:grid;grid-template-columns:1fr 1fr;gap:22px;
+  }
+  @media (max-width:760px){ .duo{grid-template-columns:1fr;} }
+  .card{
+    background:rgba(255,255,255,0.02);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:30px 26px;
+  }
+  .card .icon{
+    width:46px;height:46px;border-radius:13px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;margin-bottom:16px;
+  }
+  .card.buy .icon{background:rgba(255,201,74,0.14);color:var(--gold);}
+  .card.sell .icon{background:rgba(255,95,168,0.14);color:var(--pink);}
+  .card h3{font-size:19px;font-weight:800;margin-bottom:10px;}
+  .card p{color:var(--lavender);font-size:14.5px;line-height:1.9;}
+
+  /* ---------- Trust strip ---------- */
+  .trust{
+    max-width:1000px;margin:60px auto 0;
+    display:flex;flex-wrap:wrap;gap:16px;justify-content:center;
+  }
+  .trust .t-item{
+    display:flex;align-items:center;gap:10px;
+    background:rgba(255,255,255,0.02);
+    border:1px solid var(--line);
+    padding:12px 18px;border-radius:14px;
+    font-size:13.5px;color:var(--lavender);font-weight:600;
+  }
+
+  /* ---------- Contact / Footer ---------- */
+  .contact{
+    background:linear-gradient(135deg, rgba(255,201,74,0.1), rgba(255,95,168,0.08));
+    border:1px solid var(--line);
+    border-radius:26px;
+    max-width:1000px;margin:0 auto;
+    padding:52px 6%;
+    text-align:center;
+  }
+  .contact h2{font-size:clamp(22px,3vw,30px);font-weight:900;margin-bottom:12px;}
+  .contact p{color:var(--lavender);font-size:15px;margin-bottom:28px;}
+  .seller-grid{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;}
+  .seller-card{
+    display:flex;align-items:center;gap:12px;
+    background:var(--bg-deep);
+    border:1px solid var(--line);
+    padding:14px 22px;border-radius:16px;
+    font-weight:800;font-size:15px;
+    transition:transform .15s ease, border-color .15s ease;
+  }
+  .seller-card:hover{transform:translateY(-2px);border-color:var(--gold);}
+  .seller-card .av{
+    width:34px;height:34px;border-radius:50%;
+    background:linear-gradient(135deg, var(--gold), var(--pink));
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;font-weight:900;color:#2B0A1B;
+    flex-shrink:0;
+  }
+  .channel-links{
+    margin-top:24px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center;
+    font-size:13.5px;color:var(--lavender);font-weight:600;
+  }
+  .channel-links a{
+    display:inline-flex;align-items:center;gap:6px;
+    border-bottom:1px dashed var(--line);
+    padding-bottom:2px;
+  }
+  .channel-links a:hover{color:var(--gold);border-color:var(--gold);}
+
+  footer{
+    text-align:center;
+    padding:34px 6% 44px;
+    color:var(--lavender);
+    font-size:12.5px;
+  }
+  footer .fname{color:var(--gold);font-weight:800;}
+</style>
+</head>
+<body>
+
+  <div class="ticker-wrap" role="marquee" aria-hidden="true">
+    <div class="ticker" id="ticker"></div>
+  </div>
+
+  <header>
+    <div class="brand">
+      <div class="coin-mark">G</div>
+      ایران شاپ گلد
+    </div>
+    <nav>
+      <a href="#board">نرخ گلد</a>
+      <a href="#trade">خرید و فروش</a>
+      <a href="#contact">تماس</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> آنلاین و پاسخگو</span>
+      <h1>گلد و آیتم <span class="hl">هایرایز</span><br>سریع، مطمئن، به بهترین قیمت</h1>
+      <p class="lead">
+        گلد و آیتم‌های بازی Highrise رو با قیمت رقابتی می‌فروشیم و در کمترین زمان تحویل می‌دیم.
+        گلد و آیتم اضافه دارید؟ اون‌ها رو هم به بالاترین قیمت بازار از شما می‌خریم.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="https://t.me/PN_MOEIN" target="_blank" rel="noopener">
+          💬 خرید از @PN_MOEIN
+        </a>
+        <a class="btn btn-ghost" href="https://t.me/IRAN_SH0P" target="_blank" rel="noopener">
+          📣 کانال @IRAN_SH0P
+        </a>
+      </div>
+      <div class="sellers-mini">
+        <a href="https://t.me/PN_MOEIN" target="_blank" rel="noopener"><span class="check">✓</span> PN_MOEIN تایید شده</a>
+        <a href="https://t.me/IRAN_SH0P" target="_blank" rel="noopener"><span class="check">✓</span> IRAN_SH0P تایید شده</a>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="glow-ring"></div>
+      <div class="coin-stack">
+        <div class="coin"></div>
+        <div class="coin"></div>
+        <div class="coin"></div>
+        <div class="coin"></div>
+        <div class="coin"></div>
+      </div>
+      <span class="sparkle" style="top:20px; left:20px; animation-delay:0s;">✦</span>
+      <span class="sparkle" style="top:70px; right:10px; animation-delay:.8s;">✦</span>
+      <span class="sparkle" style="bottom:110px; left:0; animation-delay:1.6s;">✦</span>
+    </div>
+  </section>
+
+  <section id="board">
+    <div class="section-head">
+      <span class="kicker">تابلوی نرخ</span>
+      <h2>قیمت گلد هایرایز</h2>
+      <p>قیمت‌ها به تومان و بر اساس آخرین نرخ بازار به‌روزرسانی می‌شوند.</p>
+    </div>
+
+    <div class="board">
+      <div class="board-head">
+        <span>مقدار گلد</span>
+        <span>قیمت</span>
+      </div>
+      <div id="board-rows"></div>
+      <div class="board-foot">
+        برای مقادیر بیشتر یا سفارش سفارشی، پیام بدید 🌹<br>
+        <span class="warn">این افزایش قیمت موقتی است؛ با بهتر شدن اوضاع بازار، قیمت‌ها به نرخ قبلی برمی‌گردند.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="trade">
+    <div class="section-head">
+      <span class="kicker">خرید و فروش</span>
+      <h2>هم می‌فروشیم، هم می‌خریم</h2>
+    </div>
+    <div class="duo">
+      <div class="card buy">
+        <div class="icon">🛒</div>
+        <h3>خرید گلد و آیتم</h3>
+        <p>هر مقدار گلد یا هر آیتمی از فروشگاه هایرایز نیاز دارید، طبق تابلوی نرخ بالا و با تحویل سریع تهیه می‌کنیم.</p>
+      </div>
+      <div class="card sell">
+        <div class="icon">💰</div>
+        <h3>فروش گلد و آیتم شما</h3>
+        <p>گلد یا آیتم اضافه دارید؟ به بالاترین قیمت روز از شما خریداری می‌کنیم؛ کافیه با آیدی هماهنگ کنید.</p>
+      </div>
+    </div>
+
+    <div class="trust">
+      <div class="t-item"><span class="check">✓</span> پاسخگویی سریع در تلگرام</div>
+      <div class="t-item"><span class="check">✓</span> نرخ شفاف و ثابت روی تابلو</div>
+      <div class="t-item"><span class="check">✓</span> آیدی تایید شده برای هماهنگی</div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <h2>🌹 برای سفارش پیام بدید 🌷</h2>
+      <p>هماهنگی خرید، فروش و مقادیر سفارشی از طریق تلگرام</p>
+      <div class="seller-grid">
+        <a class="seller-card" href="https://t.me/PN_MOEIN" target="_blank" rel="noopener">
+          <span class="av">P</span> @PN_MOEIN
+        </a>
+        <a class="seller-card" href="https://t.me/IRAN_SH0P" target="_blank" rel="noopener">
+          <span class="av">I</span> @IRAN_SH0P
+        </a>
+        <a class="seller-card" href="https://t.me/IRAN_SH0P2" target="_blank" rel="noopener">
+          <span class="av">I2</span> @IRAN_SH0P2
+        </a>
+      </div>
+      <div class="channel-links">
+        <a href="https://t.me/IRAN_SH0P" target="_blank" rel="noopener">☞ @IRAN_SH0P</a>
+        <a href="https://t.me/IRAN_SH0P2" target="_blank" rel="noopener">☞ @IRAN_SH0P2</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="fname">ایران شاپ گلد</span> — خرید و فروش گلد و آیتم بازی Highrise
+  </footer>
+
+<script>
+  const prices = [
+    {amount:"۱۰۰", price:"47,000", unit:"تومان"},
+    {amount:"۲۰۰", price:"94,000", unit:"تومان"},
+    {amount:"۳۰۰", price:"145,000", unit:"تومان"},
+    {amount:"۴۰۰", price:"185,000", unit:"تومان"},
+    {amount:"۵۰۰", price:"235,000", unit:"تومان"},
+    {amount:"۶۰۰", price:"285,000", unit:"تومان"},
+    {amount:"۷۰۰", price:"330,000", unit:"تومان"},
+    {amount:"۸۰۰", price:"375,000", unit:"تومان"},
+    {amount:"۹۰۰", price:"425,000", unit:"تومان"},
+    {amount:"۱,۰۰۰", price:"470,000", unit:"تومان"},
+    {amount:"۲,۰۰۰", price:"940,000", unit:"تومان"},
+    {amount:"۳,۰۰۰", price:"1,410,000", unit:"تومان"},
+    {amount:"۴,۰۰۰", price:"1,880,000", unit:"تومان"},
+    {amount:"۵,۰۰۰", price:"2,235,000", unit:"تومان"},
+  ];
+
+  const rowsEl = document.getElementById('board-rows');
+  prices.forEach((p, i) => {
+    const row = document.createElement('div');
+    row.className = 'row' + (i === prices.length - 1 ? ' best' : '');
+    row.innerHTML = `
+      ${i === prices.length - 1 ? '<span class="best-badge">بیشترین موجودی</span>' : ''}
+      <div class="amount"><span class="mini-coin"></span> ${p.amount} گلد</div>
+      <div class="price">${p.price} <small>${p.unit}</small></div>
+    `;
+    rowsEl.appendChild(row);
+  });
+
+  const tickerEl = document.getElementById('ticker');
+  const tickerHTML = prices.map(p => `<span><b>${p.amount} گلد</b> ${p.price} ${p.unit} <em>● بروز</em></span>`).join('');
+  tickerEl.innerHTML = tickerHTML + tickerHTML;
+</script>
+
+</body>
+</html>
